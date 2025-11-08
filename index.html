@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樹人家商體育成績登記表 (動態項目)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app-container">
+        <h1>🏃 樹人家商體育成績登記表</h1>
+        
+        <div id="test-management" class="no-print">
+            <h2>📝 測驗項目設定</h2>
+            <div id="test-list">
+                </div>
+            <div class="test-controls">
+                <input type="text" id="newTestName" placeholder="新測驗名稱 (例如: 800m跑)">
+                <input type="number" id="newTestMaxScore" placeholder="滿分 (例如: 30)" value="30" min="1">
+                <button onclick="addTestItem()">➕ 新增測驗項目</button>
+            </div>
+            <p class="notes">**提示：** 點擊項目名稱/滿分即可修改，點擊垃圾桶刪除。</p>
+        </div>
+
+        <hr class="no-print">
+        
+        <div id="controls" class="no-print">
+            <button onclick="addRow()">➕ 新增學生</button>
+            
+            <label for="studentFile" class="file-label">📤 匯入名單/成績 (CSV)</label>
+            <input type="file" id="studentFile" accept=".csv" onchange="handleFileUpload(event)" style="display:none;">
+            
+            <button onclick="calculateTotal()">🔄 計算總分與排名</button>
+            <button class="export-excel-button" onclick="exportToCSV()">⬇️ 匯出成績 (CSV/Excel)</button>
+            <button class="print-button" onclick="window.print()">🖨 列印成績表</button>
+        </div>
+
+        <table id="scoreTable">
+            <thead>
+                <tr id="table-header">
+                    <th data-type="seat">座號</th>
+                    <th data-type="name">姓名</th>
+                    <th data-type="total">總分</th>
+                    <th data-type="rank">排名</th>
+                    <th data-type="action" class="no-print">操作</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+        <p class="notes no-print">**註：** 總分是所有測驗分數的加總。</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

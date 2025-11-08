@@ -1,0 +1,169 @@
+/* 基本樣式 */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 20px;
+    background-color: #f4f7f6;
+}
+
+#app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* 表格樣式 */
+#scoreTable {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#scoreTable th, #scoreTable td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+    white-space: nowrap; 
+}
+
+#scoreTable th {
+    background-color: #007bff;
+    color: white;
+    font-size: 0.9em;
+}
+
+/* 輸入框樣式 */
+#scoreTable input[type="text"],
+#scoreTable input[type="number"] {
+    width: 90%;
+    border: none;
+    padding: 5px;
+    text-align: center;
+    box-sizing: border-box; 
+    background-color: transparent; 
+}
+
+/* 按鈕樣式 */
+#controls { margin-bottom: 20px; }
+#controls button {
+    padding: 10px 15px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+#controls button:hover, .file-label:hover {
+    opacity: 0.8;
+}
+
+/* 讓 label 像按鈕一樣 */
+.file-label {
+    padding: 10px 15px;
+    margin-right: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    background-color: #ffc107; 
+    color: #333;
+    transition: 0.2s;
+    user-select: none;
+}
+
+.print-button { background-color: #28a745; color: white; }
+.export-excel-button { background-color: #00bcd4; color: white; }
+/* 移除 .export-pdf-button 樣式 */
+
+/* 測驗項目管理區樣式 */
+#test-management {
+    background-color: #e9ecef;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+#test-management h2 {
+    margin-top: 0;
+    font-size: 1.2em;
+}
+
+#test-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.test-item {
+    display: inline-flex;
+    align-items: center;
+    background-color: #007bff;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    margin-right: 10px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.test-item-name {
+    font-weight: bold;
+}
+
+.test-item-max {
+    font-size: 0.8em;
+    margin-left: 5px;
+    opacity: 0.8;
+}
+
+.delete-test-btn {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-left: 8px;
+    font-size: 1em;
+    padding: 0;
+}
+
+.test-controls input[type="text"],
+.test-controls input[type="number"] {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-right: 10px;
+    width: 150px;
+}
+
+
+/* --- 列印專屬樣式 (Media Print Query) --- */
+@media print {
+    /* 隱藏不想列印的元素 */
+    .no-print, 
+    #controls, 
+    #test-management {
+        display: none !important; 
+    }
+
+    body {
+        background: none;
+        padding: 0;
+    }
+
+    #app-container {
+        box-shadow: none;
+        padding: 0;
+    }
+    
+    /* 確保輸入框在列印時看起來像文字 (隱藏邊框) */
+    #scoreTable input {
+        border: none !important;
+        background: none !important;
+    }
+}
